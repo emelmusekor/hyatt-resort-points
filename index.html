@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#071c23);--ink:light-dark(#0c2a33,#e6f2f3);--sub:light-dark(#4d6870,#9dbcc3);--line:light-dark(#d7e3e5,#1f3f49);--sea:light-dark(#00485a,#04303c);--soft:light-dark(#eef6f6,#0d2a33);--hot:light-dark(#b83a2b,#ff9a86);--none:light-dark(#e9eeef,#12262d);--on:light-dark(#00485a,#0f7f8d);
---p1:#00586b;--p2:#1590a0;--p3:#7cc9c4;--p4:#f2d9a0;--p5:#ee9a6b;--p6:#c4493a}
+--p1:#00586b;--p2:#1590a0;--p3:#7cc9c4;--p4:#f2d9a0;--p5:#ee9a6b;--p6:#c4493a;
+--v1:#d9cfe6;--v2:#b295d2;--v3:#7f4fb0;--v4:#4b1a7d;--vt:light-dark(#5f2d95,#cdb0ee)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;word-break:keep-all}
 header,.tools,main,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
@@ -30,7 +31,7 @@ label{display:inline-flex;align-items:center;gap:6px;font-size:15px}
 #q{flex:1 1 200px;max-width:320px}
 main{padding-block:14px 40px}
 #cnt{margin:0 0 6px;color:var(--sub)}
-.h{display:grid;grid-template-columns:44px minmax(0,300px) 104px minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.h{display:grid;grid-template-columns:44px minmax(0,280px) 170px minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .pick{border:0;background:none;font-size:22px;padding:0;width:44px;color:var(--sub)}
 .pick[aria-pressed=true]{background:none;color:var(--hot)}
 .nm{border:0;background:none;text-align:left;padding:0;min-height:44px;font-weight:700;line-height:1.3}
@@ -40,7 +41,7 @@ main{padding-block:14px 40px}
 .st{height:34px;position:relative;cursor:pointer;border-radius:3px;overflow:hidden}
 .st i{position:absolute;top:0;bottom:0;width:2px;background:var(--bg)}
 .st u{position:absolute;top:0;bottom:0;border:3px solid var(--ink);border-radius:3px}
-.mon{display:grid;grid-template-columns:44px minmax(0,300px) 104px minmax(0,1fr);gap:0 14px;font-size:14px;color:var(--sub)}
+.mon{display:grid;grid-template-columns:44px minmax(0,280px) 170px minmax(0,1fr);gap:0 14px;font-size:14px;color:var(--sub)}
 .mon div{grid-column:4;display:flex}.mon span:nth-child(1){flex:31}.mon span:nth-child(2){flex:28}.mon span:nth-child(3){flex:31}
 #more{display:block;margin:18px auto 0}
 dialog{border:0;padding:0;width:min(1080px,100vw);max-width:100vw;max-height:94dvh;border-radius:12px;background:var(--bg);color:var(--ink)}
@@ -81,6 +82,10 @@ main[data-v=photo] .mon{display:none}
 .pics{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scroll-snap-type:x proximity}
 .pics img{height:clamp(170px,30vw,260px);aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none;scroll-snap-align:start;background:var(--none)}
 @media(max-width:760px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.c h2{font-size:15px}.c .n{font-size:16px}.c .n small{display:block}}
+.w{font-size:14px;color:var(--sub);margin:1px 0}.w b{color:var(--vt)}
+.pt .w{font-size:13px;display:block}.pt .w b{display:inline;font-size:inherit}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.d .seg{margin-top:16px}
 </style></head><body>
 <header>
 <h1>하얏트 휴양지 포인트표</h1>
@@ -93,7 +98,8 @@ main[data-v=photo] .mon{display:none}
 <input id="q" type="search" placeholder="호텔·도시 이름" aria-label="호텔이나 도시 이름">
 <select id="ty" aria-label="종류"><option value="">바다·산·도심 전체</option><option value="b">바다</option><option value="m">산·온천·전원</option><option value="c">도심·관광지</option></select>
 <select id="mx" aria-label="1박 상한"><option value="0">1박 포인트 제한 없음</option><option>6000</option><option>10000</option><option>12000</option><option>15000</option><option>20000</option><option>30000</option></select>
-<select id="so" aria-label="정렬"><option value="low">낮은 포인트순</option><option value="km">인천에서 가까운 순</option><option value="days">예약 가능한 날 많은 순</option><option value="val">1포인트 가치 높은 순</option></select>
+<select id="va" aria-label="현금 대비 가치"><option value="0">현금 대비 가치 전체</option><option value="1.2">보통 이상</option><option value="1.6">좋음 이상</option><option value="2">아주 좋음만</option></select>
+<select id="so" aria-label="정렬"><option value="low">낮은 포인트순</option><option value="val">현금 대비 가치 높은 순</option><option value="km">인천에서 가까운 순</option><option value="days">예약 가능한 날 많은 순</option></select>
 <button id="ai" aria-pressed="false">식사 포함만</button>
 <button id="fav" aria-pressed="false">고른 곳만</button>
 <button id="vw" aria-pressed="false">날짜 띠로 보기</button>
@@ -103,6 +109,7 @@ main[data-v=photo] .mon{display:none}
 <select id="n" aria-label="박수"><option value="1">1박</option><option value="2">2박</option><option value="3" selected>3박</option><option value="4">4박</option><option value="5">5박</option><option value="6">6박</option><option value="7">7박</option></select>
 <button id="seol">설 연휴 2/6~9</button>
 <button id="clr">날짜 지우기</button>
+<span class="seg" id="seg" role="group" aria-label="띠 색"><button data-m="p" aria-pressed="true">색: 포인트</button><button data-m="v" aria-pressed="false">색: 현금 대비 가치</button></span>
 </div>
 </section>
 <main data-v="photo">
@@ -114,9 +121,9 @@ main[data-v=photo] .mon{display:none}
 <footer>
 <p id="asof"></p>
 <p>회색은 포인트로 나온 표준 객실이 없던 날입니다. 3월 25일부터는 일부 리조트만 자료가 있습니다. 포인트와 남은 객실은 매일 바뀌므로 예약 전에 하얏트 앱에서 확인하세요.</p>
-<p>식사 포함 리조트의 포인트는 2인 기준입니다. 현금가는 같은 날 표준 객실의 달러 가격이고, 기온과 강수량은 2001~2025년 평균입니다.</p>
+<p>식사 포함 리조트의 포인트는 2인 기준입니다. 현금 대비 가치는 같은 날 표준 객실의 현금가를 포인트로 나눈 값입니다. 1만 포인트로 $160어치를 묵으면 통상 가치(1포인트 약 1.6센트)와 같고, 그보다 크면 포인트를 쓰는 편이 이득입니다. 현금가는 달러 기준이며 세금 포함 여부는 자료에 나오지 않습니다. 기온과 강수량은 2001~2025년 평균입니다.</p>
 <details><summary>1~3월 포인트 객실이 조회되지 않은 곳</summary><p id="none"></p></details>
-<p>자료: <a href="https://roame.travel/directory/hotels/1">Roame</a>, <a href="https://power.larc.nasa.gov/">NASA POWER</a>. 사진: <a href="https://www.hyatt.com/">Hyatt</a></p>
+<p>자료: <a href="https://roame.travel/directory/hotels/1">Roame</a>, <a href="https://power.larc.nasa.gov/">NASA POWER</a>. 통상 가치: <a href="https://thepointsguy.com/loyalty-programs/ultimate-guide-world-of-hyatt">The Points Guy</a>, <a href="https://www.nerdwallet.com/travel/learn/how-much-are-my-hyatt-points-worth">NerdWallet</a>. 사진: <a href="https://www.hyatt.com/">Hyatt</a></p>
 </footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
@@ -129,8 +136,11 @@ const day=i=>new Date(2027,0,1+i),md=i=>{const d=day(i);return `${d.getMonth()+1
 const PRE='https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/',src=(u,w)=>esc((u.startsWith('http')?u:PRE+u)+'?imwidth='+w);
 let H=[],area='전체',lim=40,view='photo',fav=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem('hyatt-fav')||'[]'))}catch{}
-$('key').innerHTML=ST.map((s,i)=>`<span style="--k:var(--p${i+1})">${s[1]}</span>`).join('');
-const strip=p=>{let o=[],a=0;for(let i=1;i<=90;i++)if(i===90||lv(p[i])!==lv(p[a])){o.push(`${col(p[a])} ${(a/.9).toFixed(2)}% ${(i/.9).toFixed(2)}%`);a=i}return `linear-gradient(90deg,${o.join(',')})`};
+let mode='p';
+const VG=[[1.2,'낮음'],[1.6,'보통'],[2,'좋음'],[1e9,'아주 좋음']],gl=v=>v?VG.findIndex(g=>v<g[0])+1:0,gn=v=>VG[gl(v)-1][1],usd=v=>'$'+f(Math.round(v*100));
+const vcol=v=>v?`var(--v${gl(v)})`:'var(--none)',vink=v=>v?(gl(v)>2?'#fff':'#1f0b33'):'inherit',dv=(h,i)=>h.p[i]&&h.c[i]?h.c[i]/h.p[i]*100:0;
+const key=()=>{$('key').innerHTML=mode==='p'?ST.map((s,i)=>`<span style="--k:var(--p${i+1})">${s[1]}</span>`).join(''):[['낮음','1만P=$120 미만'],['보통','$120~160'],['좋음','$160~200'],['아주 좋음','$200 이상']].map((s,i)=>`<span style="--k:var(--v${i+1})">${s[0]}<br>${s[1]}</span>`).join('')};key();
+const strip=h=>{const c=h.p.map((p,i)=>mode==='p'?col(p):vcol(dv(h,i)));let o=[],a=0;for(let i=1;i<=90;i++)if(i===90||c[i]!==c[a]){o.push(`${c[a]} ${(a/.9).toFixed(2)}% ${(i/.9).toFixed(2)}%`);a=i}return `linear-gradient(90deg,${o.join(',')})`};
 const ciIdx=()=>{const v=$('ci').value;if(!v)return-1;const[y,m,d]=v.split('-').map(Number);const i=Math.round((new Date(y,m-1,d)-new Date(2027,0,1))/864e5);return i>=0&&i<90?i:-1};
 const stay=(h,s,n)=>{if(s+n>90)return null;let k=-1,t=0,c=0,ok=1;for(let i=s;i<s+n;i++){if(!h.p[i])return null;k&=h.m[i];t+=h.p[i];h.c[i]?c+=h.c[i]:ok=0}return k?{t,c:ok?c:0}:null};
 function run(){
@@ -138,31 +148,35 @@ function run(){
  let L=H.filter(h=>(area==='전체'||h.area===area)&&(!ty||h.ty===ty)&&(!ai||h.ai)&&(!fo||fav.has(h.id))&&(!q||(h.ko+h.en+h.co+h.ci).toLowerCase().includes(q)));
  if(s>=0)L=L.map(h=>({...h,s:stay(h,s,n)})).filter(h=>h.s&&(!mx||h.s.t<=mx*n));
  else if(mx)L=L.map(h=>({...h,u:h.p.filter(p=>p&&p<=mx).length})).filter(h=>h.u);
- const key={low:h=>s>=0?h.s.t:h.avg,km:h=>h.km,days:h=>-(h.u??h.days),val:h=>s>=0?-(h.s.c/h.s.t):-h.val}[so];
+ const va=+$('va').value,w=h=>s>=0?(h.s.c?h.s.c/h.s.t*100:0):h.val;if(va)L=L.filter(h=>w(h)>=va);
+ const wt=h=>{const v=w(h);return v?`가치 <b>${gn(v)}</b>, 1만P=${usd(v)}`:'현금가 자료 없음'};
+ const key={low:h=>s>=0?h.s.t:h.avg,km:h=>h.km,days:h=>-(h.u??h.days),val:h=>-w(h)}[so];
  L.sort((a,b)=>key(a)-key(b)||a.km-b.km);
  $('cnt').textContent=s>=0?`${md(s)} 체크인 ${n}박, 예약 가능한 곳 ${L.length}곳`:`${L.length}곳`;
  const mark=s>=0?`<u style="left:${s/.9}%;width:${n/.9}%"></u>`:'',none='<p>조건에 맞는 곳이 없습니다. 날짜나 포인트 상한을 바꿔 보세요.</p>';
  $('list').className=view==='photo'&&L.length?'photo-grid':'';
- if(view==='photo'){$('more').hidden=true;$('list').innerHTML=L.map(h=>`<article class="c"><button class="ph" data-o="${h.id}" aria-label="${esc(h.ko||h.en)} 날짜별 포인트"><img src="${src(h.im[0],480)}" alt="" loading="lazy" decoding="async"></button><button class="pick" data-f="${h.id}" aria-pressed="${fav.has(h.id)}" aria-label="${esc(h.ko||h.en)} 고르기">${fav.has(h.id)?'★':'☆'}</button><h2>${esc(h.ko||h.en)}</h2><p>${esc(h.co)} ${esc(h.ci===h.co?'':h.ci)}${h.ai?', 식사 포함':''}</p><p class="n">${h.s?`${f(h.s.t)} <small>${n}박 합계</small>`:h.max>h.min?`${f(h.min)}~${f(h.max)} <small>1박</small>`:`${f(h.min)} <small>1박</small>`}</p><div class="st" data-o="${h.id}" style="background:${strip(h.p)}"><i style="left:34.44%"></i><i style="left:65.55%"></i>${mark}</div></article>`).join('')||none;return}
- $('list').innerHTML=L.slice(0,lim).map(h=>`<div class="h"><button class="pick" data-f="${h.id}" aria-pressed="${fav.has(h.id)}" aria-label="${esc(h.ko||h.en)} 고르기">${fav.has(h.id)?'★':'☆'}</button><button class="nm" data-o="${h.id}">${esc(h.ko||h.en)}<small>${esc(h.co)} ${esc(h.ci===h.co?'':h.ci)}${h.ai?' · 식사 포함':''}</small></button><div class="pt">${h.s?`<b>${f(h.s.t)}</b><small>${n}박 합계</small>`:`<b>${f(h.min)}</b><small>${h.u!=null?`${f(mx)} 이하 ${h.u}일`:h.max>h.min?`최고 ${f(h.max)}`:'매일 같음'}</small>`}</div><div class="st" data-o="${h.id}" style="background:${strip(h.p)}"><i style="left:34.44%"></i><i style="left:65.55%"></i>${s>=0?`<u style="left:${s/.9}%;width:${n/.9}%"></u>`:''}</div></div>`).join('')||'<p>조건에 맞는 곳이 없습니다. 날짜나 포인트 상한을 바꿔 보세요.</p>';
+ if(view==='photo'){$('more').hidden=true;$('list').innerHTML=L.map(h=>`<article class="c"><button class="ph" data-o="${h.id}" aria-label="${esc(h.ko||h.en)} 날짜별 포인트"><img src="${src(h.im[0],480)}" alt="" loading="lazy" decoding="async"></button><button class="pick" data-f="${h.id}" aria-pressed="${fav.has(h.id)}" aria-label="${esc(h.ko||h.en)} 고르기">${fav.has(h.id)?'★':'☆'}</button><h2>${esc(h.ko||h.en)}</h2><p>${esc(h.co)} ${esc(h.ci===h.co?'':h.ci)}${h.ai?', 식사 포함':''}</p><p class="n">${h.s?`${f(h.s.t)} <small>${n}박 합계${h.s.c?`, 현금 $${f(h.s.c)}`:''}</small>`:h.max>h.min?`${f(h.min)}~${f(h.max)} <small>1박</small>`:`${f(h.min)} <small>1박</small>`}</p><p class="w">${wt(h)}</p><div class="st" data-o="${h.id}" style="background:${strip(h)}"><i style="left:34.44%"></i><i style="left:65.55%"></i>${mark}</div></article>`).join('')||none;return}
+ $('list').innerHTML=L.slice(0,lim).map(h=>`<div class="h"><button class="pick" data-f="${h.id}" aria-pressed="${fav.has(h.id)}" aria-label="${esc(h.ko||h.en)} 고르기">${fav.has(h.id)?'★':'☆'}</button><button class="nm" data-o="${h.id}">${esc(h.ko||h.en)}<small>${esc(h.co)} ${esc(h.ci===h.co?'':h.ci)}${h.ai?' · 식사 포함':''}</small></button><div class="pt">${h.s?`<b>${f(h.s.t)}</b><small>${n}박 합계</small><span class="w">${wt(h)}</span>`:`<b>${f(h.min)}</b><small>${h.u!=null?`${f(mx)} 이하 ${h.u}일`:h.max>h.min?`최고 ${f(h.max)}`:'매일 같음'}</small><span class="w">${wt(h)}</span>`}</div><div class="st" data-o="${h.id}" style="background:${strip(h)}"><i style="left:34.44%"></i><i style="left:65.55%"></i>${s>=0?`<u style="left:${s/.9}%;width:${n/.9}%"></u>`:''}</div></div>`).join('')||'<p>조건에 맞는 곳이 없습니다. 날짜나 포인트 상한을 바꿔 보세요.</p>';
  $('more').hidden=L.length<=lim;
 }
 function open(id){
  const h=H.find(x=>x.id===id),cal=[0,1,2].map(m=>{const a=[0,31,59][m],len=[31,28,31][m];let g='일월화수목금토'.split('').map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(day(a).getDay());
-  for(let i=a;i<a+len;i++){const p=h.p[i];g+=`<div style="background:${col(p)};color:${ink(p)}" title="${HOL[i]?HOL[i]+' ':''}${p&&h.c[i]?'현금가 $'+f(h.c[i]):''}"${HOL[i]?' class="r"':''}>${i-a+1}<b>${p?f(p):'-'}</b></div>`}
+  for(let i=a;i<a+len;i++){const p=h.p[i],v=dv(h,i),vm=mode==='v';g+=`<div style="background:${vm?vcol(v):col(p)};color:${vm?vink(v):ink(p)}" title="${HOL[i]?HOL[i]+' ':''}${p&&h.c[i]?'현금가 $'+f(h.c[i]):''}"${HOL[i]?' class="r"':''}>${i-a+1}<b>${vm?(v?usd(v):'-'):p?f(p):'-'}</b></div>`}
   return `<div class="cal"><h3>${m+1}월<small>평균 ${h.wx[m][0]}°C, 강수 ${h.wx[m][1]}mm</small></h3><div class="g">${g}</div></div>`}).join('');
- $('dlg').innerHTML=`<div class="d"><button class="x" id="cl" aria-label="닫기">✕</button><h2 id="dt">${esc(h.ko||h.en)}</h2><p>${h.ko?esc(h.en)+'<br>':''}${esc(h.co)} ${esc(h.ci===h.co?'':h.ci)}${h.note?', '+esc(h.note):''}</p><div class="pics" tabindex="0" aria-label="사진">${h.im.map(u=>`<img src="${src(u,640)}" alt="" loading="lazy">`).join('')}</div><div class="facts"><div>1박 포인트<b>${h.min===h.max?f(h.min):f(h.min)+'~'+f(h.max)}</b></div><div>현금가 중앙값<b>${h.cash?'$'+f(h.cash):'자료 없음'}</b></div><div>1포인트 가치<b>${h.val?h.val.toFixed(1)+'센트':'자료 없음'}</b></div><div>예약 가능한 날<b>${h.days}일</b></div><div>인천에서 직선거리<b>${f(h.km)}km</b></div><div>종류<b>${TY[h.ty]}${h.ai?', 식사 포함':''}</b></div></div><div class="cals">${cal}</div><a class="go" href="${esc(h.url)}" target="_blank" rel="noopener">하얏트에서 보기</a></div>`;
- $('dlg').showModal();$('dlg').scrollTop=0;
+ $('dlg').innerHTML=`<div class="d"><button class="x" id="cl" aria-label="닫기">✕</button><h2 id="dt">${esc(h.ko||h.en)}</h2><p>${h.ko?esc(h.en)+'<br>':''}${esc(h.co)} ${esc(h.ci===h.co?'':h.ci)}${h.note?', '+esc(h.note):''}</p><div class="pics" tabindex="0" aria-label="사진">${h.im.map(u=>`<img src="${src(u,640)}" alt="" loading="lazy">`).join('')}</div><div class="facts"><div>1박 포인트<b>${h.min===h.max?f(h.min):f(h.min)+'~'+f(h.max)}</b></div><div>현금가 중앙값<b>${h.cash?'$'+f(Math.round(h.cash)):'자료 없음'}</b></div><div>현금 대비 가치<b>${h.val?`${gn(h.val)}, 1만P=${usd(h.val)}`:'자료 없음'}</b></div><div>예약 가능한 날<b>${h.days}일</b></div><div>인천에서 직선거리<b>${f(h.km)}km</b></div><div>종류<b>${TY[h.ty]}${h.ai?', 식사 포함':''}</b></div></div><span class="seg" role="group" aria-label="달력 표시"><button data-m="p" data-o="${h.id}" aria-pressed="${mode==='p'}">포인트</button><button data-m="v" data-o="${h.id}" aria-pressed="${mode==='v'}">1만P의 현금가</button></span><div class="cals">${cal}</div><a class="go" href="${esc(h.url)}" target="_blank" rel="noopener">하얏트에서 보기</a></div>`;
+ if(!$('dlg').open){$('dlg').showModal();$('dlg').scrollTop=0}
 }
-const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length?a[a.length>>1]:0};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):0};
+const setM=m=>{mode=m;for(const b of $('seg').children)b.ariaPressed=String(b.dataset.m===m);key();run()};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b)setM(b.dataset.m)};
 const re=()=>{lim=40;run()},tog=b=>{b.ariaPressed=b.ariaPressed==='true'?'false':'true';re()};
-for(const i of['ty','mx','so','n','ci'])$(i).addEventListener('change',re);
+for(const i of['ty','mx','va','so','n','ci'])$(i).addEventListener('change',re);
 $('q').addEventListener('input',re);$('ai').onclick=e=>tog(e.target);$('vw').onclick=()=>{view=view==='photo'?'strip':'photo';document.querySelector('main').dataset.v=view;$('vw').textContent=view==='photo'?'날짜 띠로 보기':'사진으로 보기';re()};$('fav').onclick=e=>tog(e.target);
 $('seol').onclick=()=>{$('ci').value='2027-02-06';$('n').value='3';re()};$('clr').onclick=()=>{$('ci').value='';re()};
 $('more').onclick=()=>{lim+=60;run()};
 $('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;for(const x of $('areas').children)x.ariaPressed=String(x===b);re()});
 $('list').addEventListener('click',e=>{const p=e.target.closest('[data-f]'),o=e.target.closest('[data-o]');if(p){const i=p.dataset.f;fav.has(i)?fav.delete(i):fav.add(i);try{localStorage.setItem('hyatt-fav',JSON.stringify([...fav]))}catch{}run()}else if(o)open(o.dataset.o)});
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.id==='cl')$('dlg').close()});
+$('dlg').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){setM(m.dataset.m);open(m.dataset.o);return}if(e.target===$('dlg')||e.target.id==='cl')$('dlg').close()});
 for(const o of $('mx').options)if(+o.value){o.value=o.value;o.textContent='1박 '+f(+o.value)+' 이하'}
 fetch('data.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
  H=d.hotels.map(h=>{const v=h.p.filter(Boolean),pc=h.p.map((p,i)=>p&&h.c[i]?h.c[i]/p*100:0).filter(Boolean);return{...h,min:Math.min(...v),max:Math.max(...v),avg:v.reduce((a,b)=>a+b)/v.length,days:v.length,cash:med(h.c.filter(Boolean)),val:med(pc)}});
