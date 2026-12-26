@@ -119,6 +119,8 @@ td .rg{display:block;color:var(--sub);font-size:12px}
 [hidden]{display:none!important}
 @media(max-width:760px){td .rg{white-space:normal}}
 @media(pointer:coarse){.mp,td.l .mp,.fm a,.m2 a,.m2 .mp,.fl a,.mb button,.mb a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px}td .pick{width:40px;min-height:44px}th button{min-height:44px;min-width:32px}td .t{min-height:40px}}
+#xfb{display:none}
+@media(max-width:760px){#xfb{display:inline-block}.tools:not(.all) .xf{display:none}#q{flex:1 1 100%}}
 </style></head><body>
 <header>
 <h1>하얏트 휴양지 포인트표</h1>
@@ -130,15 +132,16 @@ td .rg{display:block;color:var(--sub);font-size:12px}
 <div class="row" id="areas"></div>
 <div class="row">
 <input id="q" type="search" placeholder="호텔·도시 이름" aria-label="호텔이나 도시 이름">
-<select id="ty" aria-label="종류"><option value="">바다·산·도심 전체</option><option value="b">바다</option><option value="m">산·온천·전원</option><option value="c">도심·관광지</option></select>
-<select id="mx" aria-label="1박 상한"><option value="0">1박 포인트 제한 없음</option><option>6000</option><option>10000</option><option>12000</option><option>15000</option><option>20000</option><option>30000</option></select>
-<select id="va" aria-label="현금 대비 가치"><option value="0">1P당 금액 전체</option><option value="15">1P당 15원 이상</option><option value="18">1P당 18원 이상</option><option value="21">1P당 21원 이상</option><option value="24">1P당 24원 이상</option><option value="27">1P당 27원 이상</option><option value="30">1P당 30원 이상</option></select>
+<select class="xf" id="ty" aria-label="종류"><option value="">바다·산·도심 전체</option><option value="b">바다</option><option value="m">산·온천·전원</option><option value="c">도심·관광지</option></select>
+<select class="xf" id="mx" aria-label="1박 상한"><option value="0">1박 포인트 제한 없음</option><option>6000</option><option>10000</option><option>12000</option><option>15000</option><option>20000</option><option>30000</option></select>
+<select class="xf" id="va" aria-label="현금 대비 가치"><option value="0">1P당 금액 전체</option><option value="15">1P당 15원 이상</option><option value="18">1P당 18원 이상</option><option value="21">1P당 21원 이상</option><option value="24">1P당 24원 이상</option><option value="27">1P당 27원 이상</option><option value="30">1P당 30원 이상</option></select>
 <select id="so" aria-label="정렬"><option value="sc">종합점수 높은 순</option><option value="val">1P당 금액 높은 순</option><option value="low">낮은 포인트순</option><option value="cash">현금가 높은 순</option><option value="m0">1월 1P당 높은 순</option><option value="m1">2월 1P당 높은 순</option><option value="m2">3월 1P당 높은 순</option><option value="sn">스노클링 좋은 순</option><option value="km">인천에서 가까운 순</option><option value="days">예약 가능한 날 많은 순</option></select>
-<select id="pr" aria-label="중요하게 볼 것"><option value="">점수 기준: 기본</option><option value="v">포인트 가치를 더 보기</option><option value="p">적은 포인트를 더 보기</option><option value="w">날씨를 더 보기</option><option value="k">가까운 곳을 더 보기</option><option value="s">스노클링도 넣기</option></select>
-<select id="sk" aria-label="스노클링"><option value="0">스노클링 상관없음</option><option value="3">리조트 앞 바다에서 스노클링</option><option value="2">1시간 안에 스노클링 명소</option></select>
-<button id="ai" aria-pressed="false">식사 포함만</button>
-<button id="tb" aria-pressed="true">미정도 보기</button>
-<button id="fav" aria-pressed="false">고른 곳만</button>
+<select class="xf" id="pr" aria-label="중요하게 볼 것"><option value="">점수 기준: 기본</option><option value="v">포인트 가치를 더 보기</option><option value="p">적은 포인트를 더 보기</option><option value="w">날씨를 더 보기</option><option value="k">가까운 곳을 더 보기</option><option value="s">스노클링도 넣기</option></select>
+<select class="xf" id="sk" aria-label="스노클링"><option value="0">스노클링 상관없음</option><option value="3">리조트 앞 바다에서 스노클링</option><option value="2">1시간 안에 스노클링 명소</option></select>
+<button class="xf" id="ai" aria-pressed="false">식사 포함만</button>
+<button class="xf" id="tb" aria-pressed="true">미정도 보기</button>
+<button class="xf" id="fav" aria-pressed="false">고른 곳만</button>
+<button id="xfb" aria-expanded="false">조건 더 보기</button>
 
 </div>
 <div class="row">
@@ -233,7 +236,11 @@ const setM=m=>{mode=m;for(const b of $('seg').children)b.ariaPressed=String(b.da
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)setM(b.dataset.m)};
 const re=()=>{lim=40;run()},tog=b=>{b.ariaPressed=b.ariaPressed==='true'?'false':'true';re()};
 for(const i of['sk','ty','mx','va','so','n','ci','pr','ad'])$(i).addEventListener('change',re);
-$('q').addEventListener('input',re);$('ai').onclick=e=>tog(e.target);$('vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.w;for(const x of $('vw').children)x.ariaPressed=String(x===b);document.querySelector('main').dataset.v=view;$('seg').hidden=view==='table';key();re()};$('fav').onclick=e=>tog(e.target);$('tb').onclick=e=>tog(e.target);
+$('q').addEventListener('input',re);
+// 휴대폰에서는 거르기 조건을 접어 두고, 접힌 채로 켜져 있는 조건 수를 단추에 적는다
+const xfn=()=>{const b=$('xfb'),o=b.ariaExpanded==='true',k=['ty','sk'].filter(i=>$(i).selectedIndex).length+['mx','va','pr'].filter(i=>$(i).selectedIndex).length+['ai','fav'].filter(i=>$(i).ariaPressed==='true').length+($('tb').ariaPressed==='false'?1:0);b.textContent=o?'조건 접기':'조건 더 보기'+(k?` (${k})`:'')};
+$('xfb').onclick=()=>{const b=$('xfb');b.ariaExpanded=String(b.ariaExpanded!=='true');document.querySelector('.tools').classList.toggle('all',b.ariaExpanded==='true');xfn()};
+document.querySelector('.tools').addEventListener('change',xfn);document.querySelector('.tools').addEventListener('click',e=>{if(e.target.id!=='xfb')xfn()});$('ai').onclick=e=>tog(e.target);$('vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.w;for(const x of $('vw').children)x.ariaPressed=String(x===b);document.querySelector('main').dataset.v=view;$('seg').hidden=view==='table';key();re()};$('fav').onclick=e=>tog(e.target);$('tb').onclick=e=>tog(e.target);
 $('seol').onclick=()=>{$('ci').value='2027-02-06';$('n').value='3';re()};$('clr').onclick=()=>{$('ci').value='';re()};
 $('more').onclick=()=>{lim+=60;run()};
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const o=m.closest('[data-o]'),h=o?H.find(x=>x.id===o.dataset.o):null,k=(+m.dataset.k||0)+1;if(h&&h.im[k]){m.dataset.k=k;m.src=src(h.im[k],m.closest('.c')?480:160)}else if(m.closest('.pics'))m.remove();else m.removeAttribute('src')},true);
